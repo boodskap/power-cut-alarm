@@ -230,6 +230,12 @@ You can also take the pack out and charge it with any USB-C charger: press the b
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. Somebody nearby could learn when your power is off. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the power cut alarm and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 200 x 135 x 75 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 It is meant as a starting point that a company can take further.
@@ -248,6 +254,7 @@ It is meant as a starting point that a company can take further.
 | [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
