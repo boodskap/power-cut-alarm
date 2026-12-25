@@ -19,6 +19,14 @@ The case is 83 × 81 × 24 mm. The charger's cable, which leaves one end, is not
 - **Ignores flickers.** Cuts shorter than a minute make no sound. You can change that time.
 - **Keeps its own battery full.** The charger that it watches also charges it. The battery pack still snaps out.
 
+## How it fits together
+
+![Cutaway of the alarm on a table, plugged into a phone charger in a wall socket](docs/images/cutaway.png)
+
+![Exploded view of the alarm with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified: the two stacked radio boards really lie on their side. The spring contacts, the resistor, the screws and the wires inside are not drawn.
+
 ## Will the news reach you?
 
 In a power cut the receiver, the Wi-Fi router and the internet box usually go off too. **Then nothing can leave your home until the power is back**, and only the beeps tell you. What you get depends on what stays on:

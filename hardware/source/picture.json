@@ -1,0 +1,252 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "pcb",
+  "radio": "xiao_radio:90",
+  "buzzer": "pcb",
+  "plug": "grey"
+ },
+ "cutaway": {
+  "cut": [
+   "lid",
+   "pack",
+   "case"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 20.6,
+   "remove": "+"
+  },
+  "view": [
+   -0.12,
+   -1,
+   2.0
+  ],
+  "scene": [
+   {
+    "name": "table",
+    "box": [
+     210,
+     134,
+     6
+    ],
+    "at": [
+     -52,
+     41,
+     -3.2
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "wall",
+    "box": [
+     210,
+     6,
+     70
+    ],
+    "at": [
+     -52,
+     111,
+     29
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "socket",
+    "box": [
+     56,
+     5,
+     50
+    ],
+    "at": [
+     -112,
+     105.5,
+     36
+    ],
+    "look": "white",
+    "round": 2
+   },
+   {
+    "name": "phone_charger",
+    "box": [
+     28,
+     34,
+     30
+    ],
+    "at": [
+     -112,
+     86,
+     36
+    ],
+    "look": "dark",
+    "round": 3
+   },
+   {
+    "name": "cable_in",
+    "cylinder": [
+     1.8,
+     16
+    ],
+    "axis": "x",
+    "at": [
+     -24,
+     65,
+     11
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "cable_up",
+    "cylinder": [
+     1.8,
+     10
+    ],
+    "axis": "z",
+    "at": [
+     -32,
+     64.5,
+     15
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "cable_out",
+    "cylinder": [
+     1.8,
+     82
+    ],
+    "axis": "x",
+    "at": [
+     -71,
+     64,
+     18.4
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "cable_up_2",
+    "cylinder": [
+     1.8,
+     18
+    ],
+    "axis": "z",
+    "at": [
+     -112,
+     64,
+     26
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "cable_end",
+    "cylinder": [
+     1.8,
+     8
+    ],
+    "axis": "y",
+    "at": [
+     -112,
+     67,
+     35
+    ],
+    "look": "dark"
+   }
+  ],
+  "labels": {
+   "radio": [
+    "XIAO + LoRa radio",
+    "tells of the cut"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "beeps in a cut",
+    "l"
+   ],
+   "plug": [
+    "USB plug",
+    "from the phone charger"
+   ],
+   "cell": [
+    "LiPo battery",
+    "keeps it going"
+   ],
+   "charger": [
+    "Charger board",
+    "in the pack",
+    "l"
+   ],
+   "phone_charger": [
+    "USB phone charger",
+    "feels the mains"
+   ],
+   "table": [
+    "Table or shelf",
+    "in a dry room",
+    "l"
+   ]
+  }
+ },
+ "exploded": {
+  "hide": [
+   "plug"
+  ],
+  "view": [
+   0.5,
+   -1,
+   0.75
+  ],
+  "rows": [
+   "lid",
+   [
+    "buzzer",
+    "radio"
+   ],
+   "pack",
+   [
+    "charger",
+    "cell"
+   ],
+   "cover",
+   "case"
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed, 4 screws"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "active, 3.3 to 5 V",
+    "l"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C, protected"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh, protected"
+   ],
+   "cover": [
+    "Battery pack cover",
+    "printed, 3 screws"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ]
+  }
+ }
+}
