@@ -21,8 +21,8 @@ assembly "Power cut alarm" {
   // The two boards lie on their side, with the USB socket toward the cable
   frame radio_at = place(origin: [21 mm, 62 mm, 2.2 mm], z: [0, 0, 1])
   joint radio_in = fixed(radio_at, radio.foot)
-  // The buzzer board lies under the slots in the lid
-  frame buzzer_at = place(origin: [-14 mm, 48.5 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  // The buzzer board lies under the slots in the lid, on foam tape level with the posts for the circuit board
+  frame buzzer_at = place(origin: [-14 mm, 48.5 mm, 4.7 mm], z: [0, 0, 1], x: [0, 1, 0])
   joint buzzer_in = fixed(buzzer_at, buzzer.foot)
   // The charger's cable comes in at the end wall and plugs into the radio board
   frame plug_at = place(origin: [10 mm, 65 mm, 11.1 mm], z: [0, 0, 1])

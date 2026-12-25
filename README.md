@@ -65,6 +65,8 @@ About **₹2,350** before delivery, if you have a spare phone charger and cable.
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Resistor 1 kΩ, ¼ W | 2 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| Only for the [circuit board](#circuit-board): three M2 × 5 mm screws. The board and its parts are priced by the board maker | 10 (est.) |
+| Only to fix it to a wall: two 4 mm pan head and two 3.5 mm countersunk screws, with plugs | 20 (est.) |
 | About 75 g of PETG or ASA filament | 85 (est.) |
 | Wire, heat-shrink tube, foam and mounting tape, small cable tie, epoxy | 170 (est.) |
 | USB phone charger with a BIS mark, 5 V, and a USB-C cable with a straight plug | have one, or 250 (est.) |
@@ -81,7 +83,9 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 | `case.stl`, `lid.stl` | 1 each |
 | `pack_shell.stl`, `pack_cover.stl` | 1 each |
 
-[`power_cut_alarm_plate.3mf`](hardware/power_cut_alarm_plate.3mf) holds all four together, and [`power_cut_alarm.step`](hardware/power_cut_alarm.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors, but this case and lid are wider than theirs.
+[`power_cut_alarm_plate.3mf`](hardware/power_cut_alarm_plate.3mf) holds all four together, and [`power_cut_alarm.step`](hardware/power_cut_alarm.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors, but this case and lid are wider than theirs. Print one pack first and try its latch: its release was calculated, not tried.
+
+On a wall, use all four screw holes: two behind the pack, and two at the ends of the electronics bay, which go in before the electronics. In a simulation, the case then held a pull of 20 N on its lid with a factor of 8. That is an estimate for the case alone, not a test of a printed one.
 
 ## Wiring
 
@@ -99,7 +103,38 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 
 The chip itself feels whether there are 5 V at its USB socket. The resistor matters: an idle charger can hold its voltage for a good while after the power has gone, and the resistor drains it.
 
+Before you join the two radio boards, cut the XIAO's D0 pin flush with its black strip (the first pin on the left, with the USB socket at the top). This alarm does not use D0, but the radio board has a resistor and a button on it, and we do this on all our sensors.
+
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above and the buzzer board. The radio boards are the same bought ones, and the program does not change.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+Everything is in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the files for the board maker, the parts list, the [schematic](hardware/pcb/fabrication/power_cut_alarm_schematic.pdf) and an [assembly drawing](hardware/pcb/fabrication/power_cut_alarm_assembly_drawing.pdf). Order it with 2 layers, 1.6 mm thick, with a lead-free finish. It is 64 × 35 mm and carries no mains voltage.
+
+Compared with the hand wiring, it adds protection against a reversed battery (Q1), switches a plain 3 V buzzer with a transistor (Q2), and leaves D0 unconnected, so no pin has to be cut. R6 is the 1 kΩ resistor that drains the phone charger.
+
+| On the board | What goes there |
+|---|---|
+| BATTERY (JST PH, 2 pins) | Wires from the spring contacts in the case |
+| The XIAO's own USB-C socket | Phone charger's cable. Its plug lies above the empty part of the board |
+
+1. Solder the small parts, or have the board maker do it. Then solder the battery socket and the buzzer.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes marked + and −. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut everything below the board to 2 mm or less.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The other way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery comes near it, check with a meter that BAT+ and GND, and 3V3 and GND, are not joined. Between 5V and GND it should show about 1 kΩ, which is R6, and not a short.
+5. Power it from USB alone first, and load the program. Then unplug USB, **check the battery's plus and minus with a meter**, and plug the battery in. From then on, always connect the battery before the phone charger.
+6. If the alarm goes on a wall, put the wall screws in first. Then fix the board on the three posts in the case with **M2 × 5 mm** screws. Longer ones can come through the floor.
+
+Not confirmed: the height of the LoRa board's sockets (we assumed 8.5 mm), the thickness of both radio boards, and the pins of your buzzer (7.6 mm apart) and of the SS8550 (1 B, 2 E, 3 C). Measure them before you order.
 
 ## Loading the firmware
 
@@ -128,7 +163,7 @@ First load the firmware and try everything on the table.
 3. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 4. Charge the pack through its own USB-C socket until the board's light shows that it is full. The XIAO charges with only about 50 mA. Its charger chip gives up after 10 hours, so it can keep a pack full, but not fill an empty one.
 5. Solder everything as in the wiring diagram, and insulate every joint.
-6. Stick in the buzzer board with foam tape, facing up toward the slots in the lid. Stick in the radio on its side, with its USB socket toward the cable slot. Keep the antenna flat along a wall, away from the battery.
+6. Stick in the buzzer board on foam tape about 2.5 mm thick, level with the small posts in the floor and facing up toward the slots in the lid. Stick in the radio on its side, with its USB socket toward the cable slot. Keep the antenna flat along a wall, away from the battery.
 7. Plug the cable into the XIAO, lay it into the slot, and put a cable tie round it just inside the wall, so that it cannot be pulled out. Screw on the lid.
 8. Put the pack's two tabs into the slots, and press the other end down until it clicks. The alarm beeps once.
 9. Plug the charger into the socket that you want to watch, and leave that socket switched on. Until it has seen the charger once, the alarm stays quiet.
@@ -200,7 +235,7 @@ You can also take the pack out and charge it with any USB-C charger: press the b
 It is meant as a starting point that a company can take further.
 
 - **Test first:** how fast different chargers run empty; the radio's range from the places where people have sockets; the beeper's loudness; the latch and the contacts over a thousand changes; the real current on battery; what a year on the charger does to the cell.
-- **Improve:** one circuit board in place of the three, with a charger made for standby use that holds the cell below 4.2 V, which slows its ageing, and reads its temperature. A smaller cell would do, since a few days of backup are enough. Add a louder beeper, a button to silence it, a check that the pack is there, and encryption on the home link. A SIM or NB-IoT version could send the news without any other box.
+- **Improve:** one circuit board with its own certified radio module in place of the bought boards, with a charger made for standby use that holds the cell below 4.2 V, which slows its ageing, and reads its temperature. A smaller cell would do, since a few days of backup are enough. Add a louder beeper, a button to silence it, a check that the pack is there, and encryption on the home link. A SIM or NB-IoT version could send the news without any other box.
 - **Case:** an injection-moulded, flame-retardant plastic such as UL 94 V-0.
 - **Look into, for India:** WPC equipment type approval for the radio, BIS registration for the cell (IS 16046 Part 2) and for the charger if you supply one (IS 13252 or its successor), and the rules for battery and electronic waste. Elsewhere, for example CE with the Radio Equipment Directive, or FCC. UN 38.3 applies to shipping the cells. Rules change, so ask a test laboratory for the current list.
 
@@ -210,7 +245,7 @@ It is meant as a starting point that a company can take further.
 |---|---|
 | [`firmware/power_cut_alarm`](firmware/power_cut_alarm) | The program. `power_cut_alarm.ino` and `power_watch.h` are about power cuts. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

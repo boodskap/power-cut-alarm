@@ -1,0 +1,16 @@
+{
+ "case": "../power_cut_alarm.step",
+ "z": 4.5,
+ "ignore": [
+  "Controller and LoRa radio",
+  "Buzzer board",
+  "USB-C plug"
+ ],
+ "add": [
+  {
+   "name": "Phone charger's plug (common size)",
+   "box": [26, 12.4, 7],
+   "at": [-4.2, 67.4, 7.9]
+  }
+ ]
+}
