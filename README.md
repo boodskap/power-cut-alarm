@@ -6,7 +6,7 @@ A small battery box that beeps when the electricity goes off, beeps again when i
 |---|---|
 | ![The closed alarm, a flat box with a flash on its lid](docs/images/closed.png) | ![The battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 81 × 24 mm. The charger's cable, which leaves one end, is not drawn.
+The case is 83 × 81 × 24 mm, plus 1.4 mm where the latch holds on. The charger's cable, which leaves one end, is not drawn.
 
 > [!IMPORTANT]
 > This is a proof of concept, not a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it. Do not rely on it for medical equipment or for anything else where a missed power cut could harm somebody.
