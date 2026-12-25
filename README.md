@@ -14,7 +14,7 @@ The case is 83 × 81 × 24 mm. The charger's cable, which leaves one end, is not
 ## What it does
 
 - **Beeps by itself.** Three beeps a minute after the power goes off, a short one every ten minutes for the first hour, and one long beep when it is back.
-- **Reports the cut** to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass it on to Boodskap, or to a LoRaWAN gateway.
+- **Reports the cut** to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass it on to [Boodskap](https://boodskap.io), an IoT platform. It can also report to a LoRaWAN gateway instead.
 - **Tells how long it lasted.** This also works when everything else at home was off: the news then goes out as soon as the receiver is back.
 - **Ignores flickers.** Cuts shorter than a minute make no sound. You can change that time.
 - **Keeps its own battery full.** The charger that it watches also charges it. The battery pack still snaps out.
