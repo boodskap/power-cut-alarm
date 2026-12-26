@@ -122,6 +122,8 @@ The board replaces the wiring above and the buzzer board. The radio boards are t
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/power_cut_alarm_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 Everything is in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the files for the board maker, the parts list, the [schematic](hardware/pcb/fabrication/power_cut_alarm_schematic.pdf) and an [assembly drawing](hardware/pcb/fabrication/power_cut_alarm_assembly_drawing.pdf). Order it with 2 layers, 1.6 mm thick, with a lead-free finish. It is 64 × 35 mm and carries no mains voltage.
 
 Compared with the hand wiring, it adds protection against a reversed battery (Q1), switches a plain 3 V buzzer with a transistor (Q2), and leaves D0 unconnected, so no pin has to be cut. R6 is the 1 kΩ resistor that drains the phone charger.
