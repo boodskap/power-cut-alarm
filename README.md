@@ -12,8 +12,10 @@ The case is 83 × 81 × 24 mm, plus 1.4 mm where the latch holds on. The charger
 
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
-> [!IMPORTANT]
-> This is a proof of concept, not a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the wiring before you use it. Do not rely on it for medical equipment or for anything else where a missed power cut could harm somebody.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> Do not rely on it for medical equipment or for anything else where a missed power cut could harm somebody.
 
 ## What it does
 
